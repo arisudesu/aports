@@ -2,7 +2,7 @@
 # Maintainer:
 pkgname=ifupdown-ng-amneziawg
 pkgver=1.0.0
-pkgrel=0
+pkgrel=1
 pkgdesc="ifupdown-ng integration for amneziawg"
 arch="noarch"
 url="https://github.com/arisudesu/aports"
@@ -17,6 +17,7 @@ install_if="ifupdown-ng $depends"
 
 package() {
 	install -Dm755 "$srcdir"/amneziawg "$pkgdir"/usr/libexec/ifupdown-ng/amneziawg
+	install -Dm755 "$srcdir"/amneziawg-quick "$pkgdir"/usr/libexec/ifupdown-ng/amneziawg-quick
 }
 
 quick() {
@@ -24,7 +25,7 @@ quick() {
 	depends="amneziawg-tools-awg-quick"
 	install_if="ifupdown-ng $depends"
 
-	install -Dm755 "$srcdir"/amneziawg-quick "$subpkgdir"/usr/libexec/ifupdown-ng/amneziawg-quick
+	amove usr/libexec/ifupdown-ng/amneziawg-quick
 }
 
 sha512sums="
